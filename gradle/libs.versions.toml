@@ -16,6 +16,14 @@ kotlin = "2.3.0"
 kotlinx-coroutines = "1.10.2"
 material3 = "1.10.0-alpha05"
 
+#Library needed for dealing with dates & timezones.
+kotlinxDateTime = "0.7.1"
+
+#Multiplatform logging library
+napier = "2.7.1"
+
+material-iconsExtended = "1.7.3"
+
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
@@ -35,6 +43,15 @@ compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMul
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
+
+
+material-iconsExtended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "material-iconsExtended" }
+
+# DateTime
+datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref ="kotlinxDateTime"}
+
+#Napier
+napier = { module = "io.github.aakira:napier", version.ref ="napier" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
