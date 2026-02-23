@@ -42,6 +42,10 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            implementation(libs.napier)
+            implementation(libs.datetime)
+            implementation(libs.material.iconsExtended)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
