@@ -1,8 +1,11 @@
 package com.example.findtimekmp
 
+import io.github.aakira.napier.Napier
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
+import kotlin.math.abs
 import kotlin.time.Clock
 
 /**
@@ -66,7 +69,15 @@ class TimeZoneHelperImpl : TimeZoneHelper {
     }
 
     override fun hoursFromTimeZone(otherTimeZoneId: String): Double {
-        TODO("Not yet implemented")
+        val currentTimeZone = TimeZone.currentSystemDefault()
+        val currentTime = Clock.System.now()
+
+        val otherTimeZone = TimeZone.of(otherTimeZoneId)
+
+        val currentDateTime = currentTime.toLocalDateTime(currentTimeZone)
+        val currentOtherDateTime = currentTime.toLocalDateTime(otherTimeZone)
+
+        return abs((currentDateTime.hour - currentOtherDateTime.hour)).toDouble()
     }
 
     override fun getTime(timezoneId: String): String {
@@ -89,6 +100,70 @@ class TimeZoneHelperImpl : TimeZoneHelper {
         timezoneStrings: List<String>
     ): List<Int> {
         TODO("Not yet implemented")
+    }
+
+    /**
+     * currentTimeZone = New York (EST, UTC-5)
+     * otherTimeZone = Tokyo (JST, UTC+9)
+     * Current UTC time = 2024-01-15 22:00 UTC
+     * hour = 9
+     * timeRange = 8..17
+     *
+     * First block — getting the current date in Tokyo:
+     * Step 1: Get the current moment in time → 2024-01-15 22:00 UTC
+     * Step 2: Convert to Tokyo time → 2024-01-16 07:00 — date is now the 16th
+     * Step 3: Build new datetime keeping Tokyo's date but replacing time with our hour → 2024-01-16 09:00
+     *
+     * Second block — the conversion:
+     * Step 1: Take 2024-01-16 09:00 and say "this is 9am in New York" → anchoring to New York gives us 2024-01-16 14:00 UTC
+     * Step 2: Ask "what time is that instant in Tokyo?" → 2024-01-17 23:00 — date flipped to the 17th!
+     * Step 3: Is 23 (11pm) in 8..17? No ❌
+     *
+     */
+    private fun isValid(
+        timeRange: IntRange,
+        hour: Int,
+        currentTimeZone: TimeZone,
+        otherTimeZone: TimeZone
+    ): Boolean {
+        if (hour !in timeRange) {
+            return false
+        }
+
+        //region block1
+
+        //1
+        val currentTime = Clock.System.now()
+
+        //2
+        val currentOtherDateTime = currentTime.toLocalDateTime(otherTimeZone)
+
+        //3
+        val otherDateTimeWithHour = with(currentOtherDateTime) {
+            LocalDateTime(
+                year,
+                month.ordinal,
+                day,
+                hour,
+                0, 0, 0
+            )
+        }
+        //endregion
+
+        //region block2
+        //1
+        val localInstant = otherDateTimeWithHour.toInstant(currentTimeZone)
+
+        //2
+        val convertedTime = localInstant.toLocalDateTime(otherTimeZone)
+        Napier.d("Hour $hour in time range ${otherTimeZone.id} is ${convertedTime.hour}")
+
+        //3
+        //When it's hour:00 in my timezone, what hour is it in the
+        //other timezone, and is that hour within the allowed range
+        return convertedTime.hour in timeRange
+
+        //endregion
     }
 
     /**
