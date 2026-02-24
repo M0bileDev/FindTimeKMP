@@ -2,6 +2,8 @@ package com.example.findtimekmp
 
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Clock
 
 /**
  * A helper interface for working with time zones, formatted times, and dates
@@ -51,7 +53,10 @@ class TimeZoneHelperImpl : TimeZoneHelper {
     override fun getTimeZoneStrings(): List<String> = TimeZone.availableZoneIds.sorted()
 
     override fun currentTime(): String {
-        TODO("Not yet implemented")
+        val currentTime = Clock.System.now()
+        val localDateTime = currentTime.toLocalDateTime(TimeZone.currentSystemDefault())
+
+        return formatDateTime(localDateTime)
     }
 
     override fun currentTimeZone(): String {
