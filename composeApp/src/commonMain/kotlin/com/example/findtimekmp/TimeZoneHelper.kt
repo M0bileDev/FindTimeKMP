@@ -6,6 +6,8 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
 import kotlin.time.Clock
 
 /**
@@ -99,7 +101,38 @@ class TimeZoneHelperImpl : TimeZoneHelper {
         endHour: Int,
         timezoneStrings: List<String>
     ): List<Int> {
-        TODO("Not yet implemented")
+
+        val goodHours = mutableListOf<Int>()
+        val timeRange = IntRange(max(0, startHour), min(23, endHour))
+        val currentTimeZone = TimeZone.currentSystemDefault()
+
+        for (hour in timeRange) {
+            var isGoodHour = false
+
+            for (zone in timezoneStrings) {
+                val otherTimeZone = TimeZone.of(zone)
+                if (otherTimeZone == currentTimeZone) continue
+
+                val isValid = isValid(
+                    timeRange = timeRange,
+                    hour = hour,
+                    currentTimeZone = currentTimeZone,
+                    otherTimeZone = otherTimeZone
+                )
+                if (!isValid) {
+                    Napier.d("Hour: $hour is not valid for time range and this time zone: $otherTimeZone")
+                    isGoodHour = false
+                    break
+                } else {
+                    Napier.d("Hour: $hour is valid for time range and this time zone: $otherTimeZone")
+                    isGoodHour = true
+                }
+            }
+
+            if (isGoodHour) goodHours.add(hour)
+        }
+
+        return goodHours
     }
 
     /**
