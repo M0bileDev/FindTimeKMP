@@ -4,7 +4,6 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.Instant
 
 /**
  * A helper interface for working with time zones, formatted times, and dates
@@ -69,15 +68,17 @@ class TimeZoneHelperImpl : TimeZoneHelper {
     }
 
     override fun getTime(timezoneId: String): String {
-        val timeZone = TimeZone.of(timezoneId)
-        val currentTime = Clock.System.now()
-        val localDateTime = currentTime.toLocalDateTime(timeZone)
+        val localDateTime = currentDateTimeWithZoneId(timezoneId)
 
         return formatDateTime(localDateTime)
     }
 
     override fun getDate(timezoneId: String): String {
-        TODO("Not yet implemented")
+        val localDateTime = currentDateTimeWithZoneId(timezoneId)
+
+        return "${localDateTime.dayOfWeek.name.replaceFirstChar { it.uppercase() }}, " +
+                "${localDateTime.month.name.replaceFirstChar { it.uppercase() }} " +
+                "${localDateTime.date.day}"
     }
 
     override fun search(
@@ -86,6 +87,16 @@ class TimeZoneHelperImpl : TimeZoneHelper {
         timezoneStrings: List<String>
     ): List<Int> {
         TODO("Not yet implemented")
+    }
+
+    /**
+     * Creates and converts current time into local date time with time zone.
+     */
+    private fun currentDateTimeWithZoneId(timezoneId: String): LocalDateTime {
+        val timeZone = TimeZone.of(timezoneId)
+        val currentTime = Clock.System.now()
+        val localDateTime = currentTime.toLocalDateTime(timeZone)
+        return localDateTime
     }
 
     /**
