@@ -1,5 +1,6 @@
 package com.example.findtimekmp
 
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 
 /**
@@ -44,4 +45,61 @@ interface TimeZoneHelper {
      * across all of the provided time zones.
      */
     fun search(startHour: Int, endHour: Int, timezoneStrings: List<String>): List<Int>
+}
+
+class TimeZoneHelperImpl : TimeZoneHelper {
+    override fun getTimeZoneStrings(): List<String> = TimeZone.availableZoneIds.sorted()
+
+    override fun currentTime(): String {
+        TODO("Not yet implemented")
+    }
+
+    override fun currentTimeZone(): String {
+        TODO("Not yet implemented")
+    }
+
+    override fun hoursFromTimeZone(otherTimeZoneId: String): Double {
+        TODO("Not yet implemented")
+    }
+
+    override fun getTime(timezoneId: String): String {
+        TODO("Not yet implemented")
+    }
+
+    override fun getDate(timezoneId: String): String {
+        TODO("Not yet implemented")
+    }
+
+    override fun search(
+        startHour: Int,
+        endHour: Int,
+        timezoneStrings: List<String>
+    ): List<Int> {
+        TODO("Not yet implemented")
+    }
+
+    /**
+     * Converts a LocalDateTime to a 12-hour formatted time string (e.g. 9:05am).
+     */
+    fun formatDateTime(dateTime: LocalDateTime): String {
+
+        val stringBuilder = StringBuilder()
+
+        val minute = dateTime.minute
+        var hour = dateTime.hour % 12
+        if (hour == 0) hour = 12
+
+        val amPm = if (dateTime.hour < 12) "am" else "pm"
+
+        stringBuilder.append(hour.toString())
+        stringBuilder.append(":")
+
+        if (minute < 10) stringBuilder.append("0")
+        stringBuilder.append(minute.toString())
+
+        stringBuilder.append(amPm)
+
+        return stringBuilder.toString()
+    }
+
 }
