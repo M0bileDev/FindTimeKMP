@@ -2,10 +2,15 @@ package com.example.findtimekmp.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 @Composable
 fun FindTimeKMPTheme(
@@ -26,5 +31,35 @@ fun FindTimeKMPTheme(
         )
     }
 
-    MaterialTheme(colorScheme = colors) { content() }
+    val typography = Typography(
+        bodySmall = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Normal,
+            fontSize = 16.sp,
+            color = MaterialTheme.colorScheme.onPrimary
+        ),
+        headlineSmall = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp,
+            color = MaterialTheme.colorScheme.onPrimary
+        ),
+        labelLarge = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Normal,
+            fontSize = 20.sp,
+            color = MaterialTheme.colorScheme.onPrimary
+        ),
+        labelSmall = TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Normal,
+            fontSize = 11.sp,
+            color = MaterialTheme.colorScheme.onPrimary
+        ),
+    )
+
+    MaterialTheme(
+        colorScheme = colors,
+        typography = typography
+    ) { content() }
 }
