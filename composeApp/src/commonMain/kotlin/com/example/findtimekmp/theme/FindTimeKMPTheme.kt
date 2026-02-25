@@ -3,6 +3,7 @@ package com.example.findtimekmp.theme
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 
 @Composable
 fun FindTimeKMPTheme(
@@ -16,9 +17,15 @@ fun FindTimeKMPTheme(
         lightColorScheme
     }
 
-    MaterialTheme(
-        colorScheme = colors,
-        typography = typography,
-        shapes = shapes
-    ) { content() }
+    val extendedColors = if (darkTheme) DarkExtendedColors else LightExtendedColors
+
+    CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
+        MaterialTheme(
+            colorScheme = colors,
+            typography = typography,
+            shapes = shapes,
+            content = content
+        )
+    }
+
 }
