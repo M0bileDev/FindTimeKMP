@@ -16,8 +16,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.findtimekmp.theme.FindTimeKMPTheme
+import com.example.findtimekmp.theme.extendedColors
 
 @Composable
 fun LocalTimeCard(
@@ -38,37 +42,58 @@ fun LocalTimeCard(
             border = BorderStroke(1.dp, Color.Black),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Row(modifier = Modifier.fillMaxWidth()) {
-                Column(horizontalAlignment = Alignment.Start) {
-                    Spacer(modifier = Modifier.weight(1f))
-                    Text(
-                        "Your Location",
-                        style = MaterialTheme.typography.bodySmall,
+            Box(
+                modifier = Modifier.background(
+                    brush = Brush.horizontalGradient(
+                        colors = listOf(
+                            MaterialTheme.extendedColors.startGradient,
+                            MaterialTheme.extendedColors.endGradient,
+                        )
                     )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        city,
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                }
-                Spacer(modifier = Modifier.weight(1.0f))
-                Column(
-                    horizontalAlignment = Alignment.End
-                ) {
+                ).padding(8.dp)
+            ) {
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    Column(horizontalAlignment = Alignment.Start) {
+                        Spacer(modifier = Modifier.weight(1f))
+                        Text(
+                            "Your Location",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            city,
+                            style = MaterialTheme.typography.headlineSmall,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                    }
                     Spacer(modifier = Modifier.weight(1.0f))
-                    Text(
-                        time,
-                        style = MaterialTheme.typography.headlineSmall
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        date,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Spacer(Modifier.height(8.dp))
+                    Column(
+                        horizontalAlignment = Alignment.End
+                    ) {
+                        Spacer(modifier = Modifier.weight(1.0f))
+                        Text(
+                            time,
+                            style = MaterialTheme.typography.headlineSmall
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            date,
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        Spacer(Modifier.height(8.dp))
+                    }
                 }
             }
         }
+    }
+}
+
+@Preview
+@Composable
+fun PreviewLocalTimeCard() {
+    FindTimeKMPTheme {
+        LocalTimeCard(
+            "Lorem ipsum", "Lorem ipsum", "Lorem ipsum"
+        )
     }
 }
