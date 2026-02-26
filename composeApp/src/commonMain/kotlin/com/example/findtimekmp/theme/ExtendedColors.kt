@@ -1,5 +1,8 @@
 package com.example.findtimekmp.theme
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
@@ -19,3 +22,5 @@ val DarkExtendedColors = ExtendedColors(
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }
+
+val MaterialTheme.extendedColors @Composable @ReadOnlyComposable get() = LocalExtendedColors.current
