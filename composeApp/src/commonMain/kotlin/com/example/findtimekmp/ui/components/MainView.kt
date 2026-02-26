@@ -7,7 +7,11 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -16,7 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.findtimekmp.navigation.bottomNavigationItems
 import com.example.findtimekmp.theme.FindTimeKMPTheme
 import com.example.findtimekmp.ui.EmptyComposable
 import com.example.findtimekmp.ui.topBarFun
@@ -50,6 +56,36 @@ fun MainView(
                         Icon(
                             imageVector = Icons.Default.Add,
                             contentDescription = "Add Timezone"
+                        )
+                    }
+                }
+            },
+            bottomBar = {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.primary
+                ) {
+                    bottomNavigationItems.forEachIndexed { index, item ->
+                        NavigationBarItem(
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Color.White,
+                                selectedTextColor = Color.White,
+                                unselectedIconColor = Color.Black,
+                                unselectedTextColor = Color.Black,
+                                indicatorColor = MaterialTheme.colorScheme.primary,
+                            ),
+                            label = {
+                                Text(item.route, style = MaterialTheme.typography.bodyMedium)
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = item.icon,
+                                    contentDescription = item.iconContentDescription
+                                )
+                            },
+                            selected = selectedIndex == index,
+                            onClick = {
+                                selectedIndex = index
+                            }
                         )
                     }
                 }
