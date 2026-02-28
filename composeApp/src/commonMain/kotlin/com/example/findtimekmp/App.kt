@@ -1,5 +1,6 @@
 package com.example.findtimekmp
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -7,6 +8,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.findtimekmp.theme.FindTimeKMPTheme
 import com.example.findtimekmp.ui.components.MainView
 import findtimekmp.composeapp.generated.resources.Res
 import findtimekmp.composeapp.generated.resources.find_meeting
@@ -17,10 +19,9 @@ import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-@Preview
-fun App() {
+fun App(darkTheme: Boolean = isSystemInDarkTheme()) {
     Napier.base(DebugAntilog())
-    MaterialTheme {
+    FindTimeKMPTheme(darkTheme = darkTheme) {
         MainView(actionBarFun = { screenIndex ->
             TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary),
@@ -36,4 +37,16 @@ fun App() {
             )
         })
     }
+}
+
+@Preview
+@Composable
+fun PreviewApp() {
+    App()
+}
+
+@Preview
+@Composable
+fun PreviewAppDark() {
+    App(true)
 }

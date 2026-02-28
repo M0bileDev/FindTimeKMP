@@ -21,10 +21,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.findtimekmp.navigation.bottomNavigationItems
 import com.example.findtimekmp.theme.FindTimeKMPTheme
 import com.example.findtimekmp.ui.EmptyComposable
+import com.example.findtimekmp.ui.screens.TimeZoneScreen
 import com.example.findtimekmp.ui.topBarFun
 
 @Composable
@@ -36,62 +38,82 @@ fun MainView(
     val currentTimezoneStrings = remember { SnapshotStateList<String>() }
     var selectedIndex by remember { mutableIntStateOf(0) }
 
-    FindTimeKMPTheme {
-        Scaffold(
-            topBar = {
-                actionBarFun(selectedIndex)
-            },
-            floatingActionButton = {
-                if (selectedIndex == 0) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            actionBarFun(selectedIndex)
+        },
+        floatingActionButton = {
+            if (selectedIndex == 0) {
 
-                    FloatingActionButton(
-                        modifier = Modifier
-                            .padding(16.dp),
-                        shape = FloatingActionButtonDefaults.largeShape,
-                        containerColor = MaterialTheme.colorScheme.secondary,
-                        onClick = {
-                            showAddDialog = true
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = "Add Timezone"
-                        )
+                FloatingActionButton(
+                    modifier = Modifier
+                        .padding(16.dp),
+                    shape = FloatingActionButtonDefaults.largeShape,
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    onClick = {
+                        showAddDialog = true
                     }
-                }
-            },
-            bottomBar = {
-                NavigationBar(
-                    containerColor = MaterialTheme.colorScheme.primary
                 ) {
-                    bottomNavigationItems.forEachIndexed { index, item ->
-                        NavigationBarItem(
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = Color.White,
-                                selectedTextColor = Color.White,
-                                unselectedIconColor = Color.Black,
-                                unselectedTextColor = Color.Black,
-                                indicatorColor = MaterialTheme.colorScheme.primary,
-                            ),
-                            label = {
-                                Text(item.route, style = MaterialTheme.typography.bodyMedium)
-                            },
-                            icon = {
-                                Icon(
-                                    imageVector = item.icon,
-                                    contentDescription = item.iconContentDescription
-                                )
-                            },
-                            selected = selectedIndex == index,
-                            onClick = {
-                                selectedIndex = index
-                            }
-                        )
-                    }
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = "Add Timezone"
+                    )
                 }
             }
-        ) {
-
+        },
+        bottomBar = {
+            NavigationBar(
+                containerColor = MaterialTheme.colorScheme.primary
+            ) {
+                bottomNavigationItems.forEachIndexed { index, item ->
+                    NavigationBarItem(
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = Color.White,
+                            selectedTextColor = Color.White,
+                            unselectedIconColor = Color.Black,
+                            unselectedTextColor = Color.Black,
+                            indicatorColor = MaterialTheme.colorScheme.primary,
+                        ),
+                        label = {
+                            Text(item.route, style = MaterialTheme.typography.bodyMedium)
+                        },
+                        icon = {
+                            Icon(
+                                imageVector = item.icon,
+                                contentDescription = item.iconContentDescription
+                            )
+                        },
+                        selected = selectedIndex == index,
+                        onClick = {
+                            selectedIndex = index
+                        }
+                    )
+                }
+            }
         }
+    ) { innerPadding ->
+        when {
+            selectedIndex == 0 -> TimeZoneScreen(
+                currentTimezoneStrings = currentTimezoneStrings,
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+fun PreviewMainView() {
+    FindTimeKMPTheme {
+        MainView()
+    }
+}
+
+@Preview
+@Composable
+fun PreviewMainViewDark() {
+    FindTimeKMPTheme(true) {
+        MainView()
     }
 }
