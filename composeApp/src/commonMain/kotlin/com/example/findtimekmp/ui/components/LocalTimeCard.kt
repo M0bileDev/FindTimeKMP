@@ -58,11 +58,13 @@ fun LocalTimeCard(
                         Text(
                             "Your Location",
                             style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
                             city,
                             style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                         Spacer(Modifier.height(8.dp))
                     }
@@ -73,12 +75,14 @@ fun LocalTimeCard(
                         Spacer(modifier = Modifier.weight(1.0f))
                         Text(
                             time,
-                            style = MaterialTheme.typography.headlineSmall
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
                             date,
-                            style = MaterialTheme.typography.bodySmall
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                         Spacer(Modifier.height(8.dp))
                     }
@@ -92,6 +96,16 @@ fun LocalTimeCard(
 @Composable
 fun PreviewLocalTimeCard() {
     FindTimeKMPTheme {
+        LocalTimeCard(
+            "Lorem ipsum", "Lorem ipsum", "Lorem ipsum"
+        )
+    }
+}
+
+@Preview
+@Composable
+fun PreviewLocalTimeCardDark() {
+    FindTimeKMPTheme(true) {
         LocalTimeCard(
             "Lorem ipsum", "Lorem ipsum", "Lorem ipsum"
         )
