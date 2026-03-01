@@ -59,7 +59,11 @@ fun <T> AnimatedSwipeDismiss(
         visible = true
     }
 
-    AnimatedVisibility(visible = visible, enter = enter, exit = exit) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = enter,
+        exit = exit
+    ) {
         SwipeToDismissBox(
             modifier = modifier,
             state = dismissState,
