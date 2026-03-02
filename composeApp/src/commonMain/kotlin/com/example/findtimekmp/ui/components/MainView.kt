@@ -1,5 +1,6 @@
 package com.example.findtimekmp.ui.components
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -32,9 +33,10 @@ import com.example.findtimekmp.ui.topBarFun
 @Composable
 fun MainView(
     actionBarFun: topBarFun = { EmptyComposable() },
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showDialog: Boolean = false
 ) {
-    var showAddDialog by remember { mutableStateOf(false) }
+    var showAddDialog by remember { mutableStateOf(showDialog) }
     val currentTimezoneStrings = remember { mutableStateListOf<String>() }
     var selectedIndex by remember { mutableIntStateOf(0) }
 
@@ -93,11 +95,27 @@ fun MainView(
             }
         }
     ) { innerPadding ->
-        when {
-            selectedIndex == 0 -> TimeZoneScreen(
-                currentTimezoneStrings = currentTimezoneStrings,
-                modifier = Modifier.padding(innerPadding)
-            )
+        Box(modifier = Modifier.padding(innerPadding)) {
+            if (showAddDialog) {
+                AddTimeZoneDialog(
+                    onAdd = { newTimezones ->
+                        newTimezones.forEach { zone ->
+                            if (!currentTimezoneStrings.contains(zone)) {
+                                currentTimezoneStrings.add(zone)
+                            }
+                        }
+                        showAddDialog = false
+                    },
+                    onDismiss = {
+                        showAddDialog = false
+                    }
+                )
+            }
+            when {
+                selectedIndex == 0 -> TimeZoneScreen(
+                    currentTimezoneStrings = currentTimezoneStrings,
+                )
+            }
         }
     }
 }
@@ -115,5 +133,21 @@ fun PreviewMainView() {
 fun PreviewMainViewDark() {
     FindTimeKMPTheme(true) {
         MainView()
+    }
+}
+
+@Preview
+@Composable
+fun PreviewMainView2() {
+    FindTimeKMPTheme {
+        MainView(showDialog = true)
+    }
+}
+
+@Preview
+@Composable
+fun PreviewMainViewDark2() {
+    FindTimeKMPTheme(true) {
+        MainView(showDialog = true)
     }
 }
