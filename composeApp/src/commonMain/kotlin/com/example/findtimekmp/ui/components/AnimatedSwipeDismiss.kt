@@ -1,10 +1,8 @@
 package com.example.findtimekmp.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -28,23 +26,19 @@ import com.example.findtimekmp.theme.FindTimeKMPTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private const val EXIT_DURATION = 500
+
 @Composable
 fun <T> AnimatedSwipeDismiss(
     modifier: Modifier = Modifier,
     item: T,
     background: @Composable () -> Unit,
     content: @Composable () -> Unit,
-    enter: EnterTransition = expandVertically(
-        animationSpec = tween(
-            durationMillis = 600,
-        )
-    ),
     exit: ExitTransition = shrinkVertically(
         animationSpec = tween(
-            durationMillis = 300,
+            durationMillis = EXIT_DURATION,
         )
     ),
-    exitDuration: Long = 300L,
     onDismiss: (T) -> Unit
 ) {
 
@@ -53,15 +47,18 @@ fun <T> AnimatedSwipeDismiss(
         SwipeToDismissBoxValue.Settled,
         SwipeToDismissBoxDefaults.positionalThreshold
     )
-    var visible by remember { mutableStateOf(false) }
+    var visible by remember { mutableStateOf(true) }
 
-    LaunchedEffect(Unit) {
-        visible = true
+    LaunchedEffect(dismissState.currentValue) {
+        if (dismissState.currentValue == SwipeToDismissBoxValue.StartToEnd ||
+            dismissState.currentValue == SwipeToDismissBoxValue.EndToStart
+        ) {
+            visible = false
+        }
     }
 
     AnimatedVisibility(
         visible = visible,
-        enter = enter,
         exit = exit
     ) {
         SwipeToDismissBox(
@@ -71,8 +68,7 @@ fun <T> AnimatedSwipeDismiss(
             content = { content() },
             onDismiss = {
                 scope.launch {
-                    visible = false
-                    delay(exitDuration)
+                    delay(EXIT_DURATION.toLong())
                     onDismiss(item)
                 }
             }
