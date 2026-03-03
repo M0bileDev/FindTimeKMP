@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.example.findtimekmp.navigation.bottomNavigationItems
 import com.example.findtimekmp.theme.FindTimeKMPTheme
 import com.example.findtimekmp.ui.EmptyComposable
+import com.example.findtimekmp.ui.screens.FindMeetingScreen
 import com.example.findtimekmp.ui.screens.TimeZoneScreen
 import com.example.findtimekmp.ui.topBarFun
 
@@ -111,9 +112,13 @@ fun MainView(
                     }
                 )
             }
-            when {
-                selectedIndex == 0 -> TimeZoneScreen(
+            when (selectedIndex) {
+                0 -> TimeZoneScreen(
                     currentTimezoneStrings = currentTimezoneStrings,
+                )
+
+                1 -> FindMeetingScreen(
+                    timezoneStrings = currentTimezoneStrings
                 )
             }
         }
