@@ -56,9 +56,9 @@ fun TimeZoneScreen(
         }
 
         LocalTimeCard(
-            city = time,
+            city = timezoneHelper.currentTimeZone(),
             time = time,
-            date = time
+            date = timezoneHelper.getDate(timezoneHelper.currentTimeZone())
         )
         Spacer(modifier = Modifier.size(16.dp))
         LazyColumn(state = listState) {
