@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.findtimekmp.TimeZoneHelper
 import com.example.findtimekmp.TimeZoneHelperImpl
+import com.example.findtimekmp.TimeZoneHelperImpl.Companion.isSelected
 import com.example.findtimekmp.ext.wasFound
 import com.example.findtimekmp.theme.FindTimeKMPTheme
 import com.example.findtimekmp.ui.getTimezones
@@ -51,10 +52,6 @@ import findtimekmp.composeapp.generated.resources.add
 import findtimekmp.composeapp.generated.resources.cancel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-
-fun isSelected(selectedStates: Map<Int, Boolean>, index: Int): Boolean {
-    return (selectedStates.containsKey(index) && (true == selectedStates[index]))
-}
 
 @Composable
 fun AddTimeZoneDialog(
