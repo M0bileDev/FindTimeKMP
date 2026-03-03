@@ -66,6 +66,7 @@ fun TimeZoneScreen(
                 currentTimezoneStrings,
                 key = { _, timezone -> timezone }) { _, timezoneString ->
                 AnimatedSwipeDismiss(
+                    modifier = Modifier.animateItem(),
                     item = timezoneString,
                     background = {
                         Box(
