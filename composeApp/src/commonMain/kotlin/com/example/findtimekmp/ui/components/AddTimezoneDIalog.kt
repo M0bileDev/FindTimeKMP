@@ -27,11 +27,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.findtimekmp.TimeZoneHelper
 import com.example.findtimekmp.TimeZoneHelperImpl
+import com.example.findtimekmp.TimeZoneHelperImpl.Companion.isSelected
 import com.example.findtimekmp.ext.wasFound
 import com.example.findtimekmp.theme.FindTimeKMPTheme
 import com.example.findtimekmp.ui.getTimezones
@@ -51,10 +52,6 @@ import findtimekmp.composeapp.generated.resources.add
 import findtimekmp.composeapp.generated.resources.cancel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-
-fun isSelected(selectedStates: Map<Int, Boolean>, index: Int): Boolean {
-    return (selectedStates.containsKey(index) && (true == selectedStates[index]))
-}
 
 @Composable
 fun AddTimeZoneDialog(
@@ -67,7 +64,7 @@ fun AddTimeZoneDialog(
 
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
-    val selectedStates = remember { SnapshotStateMap<Int, Boolean>() }
+    val selectedStates = remember { mutableStateMapOf<Int, Boolean>() }
     val focusRequester = remember { FocusRequester() }
     val timeZoneStrings by remember {
         mutableStateOf(
@@ -193,7 +190,7 @@ fun AddTimeZoneDialog(
 
 @Preview
 @Composable
-fun PreviewAddTimeZoneDialog(){
+fun PreviewAddTimeZoneDialog() {
     FindTimeKMPTheme {
         AddTimeZoneDialog(onAdd = {}, onDismiss = {})
     }
@@ -201,7 +198,7 @@ fun PreviewAddTimeZoneDialog(){
 
 @Preview
 @Composable
-fun PreviewAddTimeZoneDialogDark(){
+fun PreviewAddTimeZoneDialogDark() {
     FindTimeKMPTheme(true) {
         AddTimeZoneDialog(onAdd = {}, onDismiss = {})
     }

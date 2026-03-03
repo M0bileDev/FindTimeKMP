@@ -233,4 +233,27 @@ class TimeZoneHelperImpl : TimeZoneHelper {
         return stringBuilder.toString()
     }
 
+    companion object {
+
+        fun isSelected(selectedStates: Map<Int, Boolean>, index: Int): Boolean {
+            return (selectedStates.containsKey(index) && (true == selectedStates[index]))
+        }
+
+        /**
+         * returns a list of selected time zones based on the selected state map
+         */
+        fun getSelectedTimeZones(
+            timezoneStrings: List<String>,
+            selectedStates: Map<Int, Boolean>
+        ): List<String> {
+            val selectedTimezones = mutableListOf<String>()
+            selectedStates.keys.forEach {
+                val timezone = timezoneStrings[it]
+                if (isSelected(selectedStates, it) && !selectedTimezones.contains(timezone)) {
+                    selectedTimezones.add(timezone)
+                }
+            }
+            return selectedTimezones
+        }
+    }
 }
